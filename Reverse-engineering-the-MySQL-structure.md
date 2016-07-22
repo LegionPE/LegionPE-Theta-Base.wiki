@@ -76,3 +76,19 @@ return "INSERT INTO server_status (server_id, ip, port, class, last_online, mypi
 ```
 
 From these, we can reverse engineer the structure of the LegionPE database.
+
+These tables can therefore be concluded:
+
+```mysql
+CREATE TABLE teams (name)
+CREATE TABLE tjrequests (team, user, type)
+CREATE TABLE users (uid, name, tid, config, teamjoin, teampts, teamrank, warnpts, nicks)
+CREATE TABLE warnings_logs (pts, creation, uid, ip, clientid)
+CREATE TABLE server_status (server_id, ip, port, class, last_online, mypid, online_players, max_players, totaljoins, joinssince)
+CREATE TABLE ids (name, value)
+CREATE TABLE iphist (ip, uid)
+CREATE TABLE kits_slots (uid, class, kitid, slot, value, name)
+CREATE TABLE labels (lid, value, approved)
+CREATE TABLE warnings (type, msg, created, duration, name, ip, uuid, clientid)
+CREATE TABLE channels (uid, channel, sublv)
+```
