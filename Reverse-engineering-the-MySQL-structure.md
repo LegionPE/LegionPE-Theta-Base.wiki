@@ -5,11 +5,8 @@ To investigate the structure of the MySQL database used by this plugin, lines af
 SELECT COUNT(*) AS cnt FROM teams WHERE name={$this->esc($this->teamName)}
 SELECT uid, name, tid, (SELECT type FROM tjrequests WHERE team=$this->tid AND user=users.uid) as type FROM users WHERE name={$this->esc($this->queriedTargetName)}
 SELECT tid, config, (SELECT type FROM tjrequests WHERE team=teams.tid AND user=$this->uid) AS type FROM teams WHERE name={$this->esc($this->teamName)}
-SELECT SUM(pts)AS sum, MAX(creation) AS lastwarn FROM warnings_logs WHERE
-                        uid=(SELECT uid FROM users WHERE name={$this->esc($this->name)}) or
-                        ip={$this->esc($this->ip)} or
-                        (clientid = $this->clientId and clientid != -1)
-UPDATE server_status SET last_online=unix_timestamp(),online_players=$this->players, totaljoins=totaljoins+$this->newJoins WHERE server_id=$myId;
+SELECT SUM(pts)AS sum, MAX(creation) AS lastwarn FROM warnings_logs WHERE uid=(SELECT uid FROM users WHERE name={$this->esc($this->name)}) OR ip={$this->esc($this->ip)} OR (clientid = $this->clientId and clientid != -1)
+UPDATE server_status SET last_online=unix_timestamp(),online_players=$this->players, totaljoins=totaljoins+$this->newJoins WHERE server_id=$myId
 -- we need to do more about SaveSinglePlayerQuery!
 
 -- onPostQuery
@@ -64,15 +61,7 @@ SELECT unix_timestamp()-laston AS offtime,status,status_ip,status_port FROM user
 SELECT ip,port FROM server_status WHERE unix_timestamp()-last_online < 5 AND class=($testFlag | $this->class) $checkPlayers ORDER BY online_players ASC LIMIT 1
 UPDATE users SET hash={$this->esc($this->new, true)}, oldhash='' WHERE uid=$this->uid
 UPDATE users SET status=$this->status WHERE uid=$this->uid
-INSERT INTO warnings VALUES ('{$this->name}',
-                '{$this->ip}',
-                {$this->esc($this->uuid, true)},
-                {$this->clientId},
-                {$this->type},
-                {$this->esc($this->msg)},
-                {$this->created},
-                {$this->duration},
-                {$this->issuer})
+INSERT INTO warnings VALUES ('{$this->name}', '{$this->ip}', {$this->esc($this->uuid, true)}, {$this->clientId}, {$this->type}, {$this->esc($this->msg)}, {$this->created}, {$this->duration}, {$this->issuer})
 SELECT pvp_init,pvp_kills,pvp_deaths,pvp_curstreak,pvp_maxstreak,pvp_kit,battle_kills,battle_deaths,battle_wins,battle_losses -- continues SaveSinglePlayerQuery
 SELECT name,pvp_kills,(pvp_kills/users.pvp_deaths)AS kd FROM users WHERE (config & $statsPublic)=$statsPublic ORDER BY {($this->kd ? "kd" : "pvp_kills")} DESC LIMIT 5
 ```
