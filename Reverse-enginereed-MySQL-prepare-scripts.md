@@ -3,49 +3,49 @@ This script will prepare your database for LegionPE-Theta-Base library needs. No
 ```sql
 CREATE TABLE teams (
 	tid INT PRIMARY KEY , 
-	name VARCHAR(32), # TODO 
-	config INT, # TODO 
+	name VARCHAR(32), 
+	config INT, 
 	points INT
 	);
 CREATE TABLE tjrequests (
 	team INT, 
-	user VARCHAR(36), # uuid? or is it uid?
-	type TINYINT(1) # fromUser = 2, fromUser = 1, direct = 3
-	);
+	user VARCHAR(36),
+	type TINYINT(1)
+);
 CREATE TABLE users (
 	uid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	name CHAR(16) NOT NULL UNIQUE,
 	tid INT, 
 	lid INT,
 	config INT, 
-	teamjoin INT(11), # UNIX_TIMESTAMP 
+	teamjoin INT(11),
 	teampts INT, 
 	teamrank INT, 
 	warnpts INT, 
-	nicks TEXT, # TODO 
+	nicks TEXT,
 	hash VARCHAR(128),
-	oldhash VARCHAR(128), # I assume it has the same length
+	oldhash VARCHAR(128),
 	status TINYINT(1) default 0,
 	status_ip CHAR(45),
 	status_port MEDIUMINT,
 	lastip CHAR(45),
-	lastses INT(11), # UNIX_TIMESTAMP
+	lastses INT(11),
 	authuuid VARCHAR(36),
 	coins INT,
 	pwprefix TEXT,
 	pwlen INT,
-	registration INT(11), # UNIX_TIMESTAMP
-	laston INT(11), # UNIX_TIMESTAMP
-	ontime INT(11), # UNIX_TIMESTAMP
-	lastgrind INT(11), # UNIX_TIMESTAMP,
+	registration INT(11),
+	laston INT(11),
+	ontime INT(11),
+	lastgrind INT(11),
 	lastwarn INT,
 	skin1 TEXT,
 	skin2 TEXT,
 	rank INT(11),
 	email VARCHAR(256),
-	emailkey TEXT, # TODO
-	emailauth INT, # TODO
-	ignorelist TEXT # TODO
+	emailkey TEXT,
+	emailauth INT,
+	ignorelist TEXT
 	);
 CREATE TABLE warnings_logs (
 	wid INT,
@@ -55,24 +55,24 @@ CREATE TABLE warnings_logs (
 	clientid INT,
 	issuer CHAR(16),
 	msg TEXT,
-	creation INT(11), # UNIX_TIMESTAMP
-	expiry INT(11), # UNIX_TIMESTAMP,
-	agent TEXT # Example: 'eu.legionpvp.theta.mysqli' # TODO
+	creation INT(11),
+	expiry INT(11),
+	agent TEXT
 	);
 CREATE TABLE server_status (
-	server_id INT PRIMARY KEY, # id given in config, from default value I assume they all are integers
+	server_id INT PRIMARY KEY,
 	ip CHAR(45),
-	port MEDIUMINT, # Port range 0 - 65535, it's unsigned 16-bit integer
-	class VARCHAR(64), # hub, spleef, turwars ...
-	last_online INT(11), # UNIX_TIMESTAMP, 
-	mypid MEDIUMINT, # Maximum default: 32768, SMALLINT unsigned maximum is = 65535, however unsigned min = 32767
+	port MEDIUMINT,
+	class VARCHAR(64),
+	last_online INT(11), 
+	mypid MEDIUMINT,
 	online_players TINYINT(5), 
 	max_players TINYINT(5), 
 	totaljoins INT, 
-	joinssince INT(11) # UNIX_TIMESTAMP
+	joinssince INT(11)
 	);
 CREATE TABLE ids (
-	name CHAR(16) PRIMARY KEY, # uid, tid, wid, lid, match
+	name CHAR(16) PRIMARY KEY,
 	value INT NOT NULL default 0
 	);
 INSERT INTO `ids` (`name`, `value`) VALUES ('uid', '0'), ('tid', '0'), ('wid', '0'), ('lid', '0'), ('match', '0');
@@ -83,7 +83,7 @@ CREATE TABLE iphist (
 	);
 CREATE TABLE kits_slots (
 	uid INT PRIMARY KEY , 
-	class TEXT, # TODO 
+	class TEXT,
 	kitid INT,
 	slot TINYINT(5), 
 	value INT,
@@ -97,7 +97,7 @@ CREATE TABLE labels (
 CREATE TABLE warnings (
 	type TINYINT(1), 
 	msg TEXT, 
-	created INT(11), # UNIX_TIMESTAMP 
+	created INT(11),
 	duration INT, 
 	name VARCHAR(16), 
 	ip VARCHAR(45), 
@@ -109,9 +109,9 @@ CREATE TABLE channels (
 	channel TEXT, 
 	sublv INT
 	);
-CREATE TABLE chat ( # TODO
+CREATE TABLE chat (
 	id INT,
-	creation INT(11), # UNIX_TIMESTAMP
+	creation INT(11),
 	src TEXT,
 	msg TEXT,
 	type INT,
@@ -123,7 +123,7 @@ CREATE TABLE inbox (
 	uid INT,
 	status INT,
 	msg TEXT,
-	args TEXT # TODO
+	args TEXT
 );
 CREATE TABLE broadcasts (
 	id INT NOT NULL  AUTO_INCREMENT PRIMARY KEY,
@@ -132,7 +132,7 @@ CREATE TABLE broadcasts (
 CREATE TABLE langs (
 	uid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	priority INT,
-	lang TEXT # TODO
+	lang TEXT
 );
 CREATE TABLE friends (
 	smalluid INT,
