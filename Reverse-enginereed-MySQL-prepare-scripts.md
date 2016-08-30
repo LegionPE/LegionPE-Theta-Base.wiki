@@ -1,11 +1,12 @@
-This script will prepare your database for LegionPE-Theta-Base library needs. Note that this script isn't original and was made by "Reverse engineering the MySQL structure" method
+This script will prepare your database for LegionPE-Theta-Base library needs. Note that this script isn't original which was used by LegionPE but was made by "Reverse engineering the MySQL structure" method
 
 ```sql
 CREATE TABLE teams (
 	tid INT PRIMARY KEY , 
 	name VARCHAR(32), 
 	config INT, 
-	points INT
+	points INT,
+        descr TEXT
 	);
 CREATE TABLE tjrequests (
 	team INT, 
