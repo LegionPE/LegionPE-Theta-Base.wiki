@@ -52,7 +52,7 @@ CREATE TABLE warnings_logs (
 	pts INT, 
 	uid INT, 
 	ip CHAR(45), 
-	clientid INT,
+	clientid BIGINT,
 	issuer CHAR(16),
 	msg TEXT,
 	creation INT(11),
@@ -102,7 +102,7 @@ CREATE TABLE warnings (
 	name VARCHAR(16), 
 	ip VARCHAR(45), 
 	uuid CHAR(36), 
-	clientid INT
+	clientid BIGINT
 	);
 CREATE TABLE channels (
 	uid INT, 
