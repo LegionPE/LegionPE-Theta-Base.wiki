@@ -6,7 +6,7 @@ CREATE TABLE teams (
 	name VARCHAR(32), 
 	config INT, 
 	points INT,
-        descr TEXT
+    descr TEXT
 	);
 CREATE TABLE tjrequests (
 	team INT, 
