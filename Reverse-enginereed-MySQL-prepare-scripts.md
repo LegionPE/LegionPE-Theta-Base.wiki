@@ -10,7 +10,7 @@ CREATE TABLE teams (
 	);
 CREATE TABLE tjrequests (
 	team INT, 
-	user VARCHAR(36),
+	user INT,
 	type TINYINT(1)
 );
 CREATE TABLE users (
