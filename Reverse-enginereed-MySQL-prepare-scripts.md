@@ -2,7 +2,7 @@ This script will prepare your database for LegionPE-Theta-Base library needs. No
 
 ```sql
 CREATE TABLE teams (
-	tid INT PRIMARY KEY , 
+	tid INT PRIMARY KEY, 
 	name VARCHAR(32), 
 	config INT, 
 	points INT,
@@ -15,7 +15,7 @@ CREATE TABLE tjrequests (
 );
 CREATE TABLE users (
 	uid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-	name CHAR(16) NOT NULL UNIQUE,
+	name VARCHAR(16) NOT NULL UNIQUE,
 	tid INT, 
 	lid INT,
 	config INT, 
@@ -26,10 +26,10 @@ CREATE TABLE users (
 	nicks TEXT,
 	hash VARCHAR(128),
 	oldhash VARCHAR(128),
-	status TINYINT(1) default 0,
+	status BOOLEAN NOT NULL DEFAULT FALSE,
 	status_ip CHAR(45),
 	status_port MEDIUMINT,
-	lastip CHAR(45),
+	lastip VARCHAR(45),
 	lastses INT(11),
 	authuuid VARCHAR(36),
 	coins INT,
@@ -49,12 +49,12 @@ CREATE TABLE users (
 	ignorelist TEXT
 	);
 CREATE TABLE warnings_logs (
-	wid INT,
+	wid INT PRIMARY KEY,
 	pts INT, 
 	uid INT, 
-	ip CHAR(45), 
+	ip VARCHAR(45), 
 	clientid BIGINT,
-	issuer CHAR(16),
+	issuer VARCHAR(16),
 	msg TEXT,
 	creation INT(11),
 	expiry INT(11),
@@ -62,7 +62,7 @@ CREATE TABLE warnings_logs (
 	);
 CREATE TABLE server_status (
 	server_id INT PRIMARY KEY,
-	ip CHAR(45),
+	ip VARCHAR(45),
 	port MEDIUMINT,
 	class VARCHAR(64),
 	last_online INT(11), 
@@ -73,17 +73,17 @@ CREATE TABLE server_status (
 	joinssince INT(11)
 	);
 CREATE TABLE ids (
-	name CHAR(16) PRIMARY KEY,
+	name VARCHAR(16) PRIMARY KEY,
 	value INT NOT NULL default 0
 	);
 INSERT INTO `ids` (`name`, `value`) VALUES ('uid', '0'), ('tid', '0'), ('wid', '0'), ('lid', '0'), ('match', '0');
 
 CREATE TABLE iphist (
-	ip CHAR(45), 
+	ip VARCHAR(45), 
 	uid INT
 	);
 CREATE TABLE kits_slots (
-	uid INT PRIMARY KEY , 
+	uid INT PRIMARY KEY, 
 	class TEXT,
 	kitid INT,
 	slot TINYINT(5), 
@@ -93,7 +93,7 @@ CREATE TABLE kits_slots (
 CREATE TABLE labels (
 	lid INT PRIMARY KEY, 
 	value VARCHAR(96), 
-	approved TINYINT(1)
+	approved BOOLEAN NOT NULL DEFAULT FALSE
 	);
 CREATE TABLE warnings (
 	type TINYINT(1), 
@@ -111,7 +111,7 @@ CREATE TABLE channels (
 	sublv INT
 	);
 CREATE TABLE chat (
-	id INT,
+	id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	creation INT(11),
 	src TEXT,
 	msg TEXT,
